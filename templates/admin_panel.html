@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Admin Panel - All Grievances</h3>
+<table class="table">
+  <thead><tr><th>ID</th><th>Student</th><th>Subject</th><th>Status</th><th>Action</th></tr></thead>
+  <tbody>
+  {% for g in grievances %}
+    <tr>
+      <td>{{ g.id }}</td>
+      <td>{{ g.student.username }}</td>
+      <td>{{ g.subject }}</td>
+      <td>{{ g.status }}</td>
+      <td>
+        <form method="post" style="display:inline">{% csrf_token %}
+          <input type="hidden" name="gid" value="{{ g.id }}">
+          <select name="status" class="form-select form-select-sm" style="width:150px;display:inline-block">
+            <option {% if g.status=='Pending' %}selected{% endif %}>Pending</option>
+            <option {% if g.status=='In Progress' %}selected{% endif %}>In Progress</option>
+            <option {% if g.status=='Resolved' %}selected{% endif %}>Resolved</option>
+          </select>
+          <button class="btn btn-sm btn-primary">Update</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
